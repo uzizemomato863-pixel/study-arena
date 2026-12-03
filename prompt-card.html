@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词卡 · 学习闯关舱</title>
+<style>
+:root{--ink:#101a26;--panel:#F3F7FB;--accent:#0C5248;--gold:#D9A441;--line:#D8E2EE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(165deg,#FFFFFF,#F1F6FB 60%,#E9F0F7);color:var(--ink);min-height:100vh;padding:4vh 4vw}
+header{max-width:760px;margin:0 auto 3vh}
+header h1{font-size:min(6.4vw,44px);font-weight:800;color:#0C5248;line-height:1.2}
+header p{margin-top:1.2vh;font-size:min(4vw,17px);color:#5C6E88;line-height:1.7}
+.steps{max-width:760px;margin:0 auto 3.5vh;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:min(3.4vw,15px);color:#33507A}
+.step b{color:#0C5248}
+.card{max-width:760px;margin:0 auto 3vh;background:#fff;border:1px solid var(--line);border-top:8px solid var(--gold);border-radius:14px;padding:20px 22px;box-shadow:0 3px 14px rgba(23,52,80,.08)}
+.card h2{font-size:min(4.6vw,21px);color:#20304A;margin-bottom:1vh}
+.card .desc{font-size:min(3.4vw,15px);color:#5C6E88;margin-bottom:1.6vh;line-height:1.6}
+.card .txt{background:var(--panel);border-left:4px solid var(--accent);border-radius:10px;padding:2.2vh 1.6vw;font-size:min(3.6vw,16px);line-height:1.9;color:#20304A;white-space:pre-wrap;word-break:break-all}
+.btn{display:inline-block;margin-top:1.8vh;background:#0C5248;color:#fff;border:none;border-radius:24px;padding:12px 28px;font-size:min(3.8vw,17px);cursor:pointer}
+.btn:active{transform:scale(.98)}
+.ok{color:#2E9E77;font-weight:700}
+footer{max-width:760px;margin:2vh auto;font-size:min(3.2vw,13.5px);color:#8FA3BC;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<h1>提示词卡 · 学习闯关舱</h1>
+<p>三张卡，对应三种学习材料。点「复制话术」，粘进你的 AI 工作台（WorkBuddy / 豆包 / Kimi 都行），把〔你的材料〕换成自己的东西，发出去——AI 就会给你一个双击即玩的闯关网页。</p>
+</header>
+<div class="steps">
+<div class="step"><b>① 复制</b>点下面任意一张卡的按钮</div>
+<div class="step"><b>② 粘贴</b>粘进 AI 工作台，〔 〕换成你的材料</div>
+<div class="step"><b>③ 玩</b>拿到 .html 文件，双击开玩，发群里守擂</div>
+</div>
+
+<div class="card" id="card-vocab">
+<h2>卡一 · 单词表闯关</h2>
+<div class="desc">适合：背单词总忘、词和句子脱节。</div>
+<div class="txt">把下面这份材料做成一个单文件网页小游戏，双击就能玩，全程不联网：〔粘你的单词表〕。出 8 道题，四选一和判断题混合；每题答完立刻显示对错的解释；每个错误选项都要是常见的错法；记下我的错题，下次打开先考错题；字大、按钮大、手机触屏能玩。</div>
+<button class="btn">📋 复制话术</button>
+</div>
+
+<div class="card" id="card-text">
+<h2>卡二 · 课文段落自测</h2>
+<div class="desc">适合：课文读过就忘、读完说不出讲了什么。</div>
+<div class="txt">把下面这份材料做成一个单文件网页小游戏，双击就能玩，全程不联网：〔粘你的课文段落/笔记〕。出 8 道题，四选一和判断题混合；每题答完立刻显示对错的解释；每个错误选项都要是常见的错法；记下我的错题，下次打开先考错题；字大、按钮大、手机触屏能玩。</div>
+<button class="btn">📋 复制话术</button>
+</div>
+
+<div class="card" id="card-grammar">
+<h2>卡三 · 语法点自测</h2>
+<div class="desc">适合：时态、冠词这类规则，看懂了用就错。</div>
+<div class="txt">把下面这份材料做成一个单文件网页小游戏，双击就能玩，全程不联网：〔粘你的语法点说明和 3 个例句〕。出 8 道题，四选一和判断题混合；每题答完立刻显示对错的解释；每个错误选项都要是常见的错法；记下我的错题，下次打开先考错题；字大、按钮大、手机触屏能玩。</div>
+<button class="btn">📋 复制话术</button>
+</div>
+
+<footer>
+生成后得到一个 .html 文件：双击打开、选模式、点选项。答错的题自动进错题本，下次先考错题。<br>
+学习闯关舱 · 学习材料变闯关游戏 · 全流程免费
+</footer>
+
+<script>
+document.querySelectorAll('.btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var txt=this.parentElement.querySelector('.txt').textContent.trim();
+    var self=this;
+    function done(){self.textContent='✓ 已复制，去粘贴';setTimeout(function(){self.textContent='📋 复制话术';},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){fallback(txt,done);});
+    }else{fallback(txt,done);}
+    function fallback(t,cb){
+      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');cb();}catch(e){alert('长按下面的文字手动复制：\n\n'+t);}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>

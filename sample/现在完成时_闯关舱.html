@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <title>学习自测与学习闯关舱</title>
+  <style>
+    :root {
+      --bg: #F4F8F6;
+      --card: #FFFFFF;
+      --card-soft: #F6FAF8;
+      --text: #13221D;
+      --muted: #64748B;
+      --border: rgba(13, 110, 82, 0.14);
+      --pine: #0D6E52;
+      --pine-hover: #148563;
+      --pine-soft: #EBF5F1;
+      --gold: #D99B26;
+      --gold-deep: #9A670E;
+      --gold-soft: #FDF6E7;
+      --rose: #E11D48;
+      --rose-soft: rgba(225, 29, 72, 0.10);
+      --emerald: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --shadow: 0 14px 36px rgba(13, 62, 46, 0.07);
+    }
+    html.dark {
+      --bg: #0A1512;
+      --card: #11211C;
+      --card-soft: rgba(255, 255, 255, 0.04);
+      --text: #ECFDF5;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.10);
+      --pine: #169B74;
+      --pine-hover: #10B981;
+      --pine-soft: rgba(16, 185, 129, 0.13);
+      --gold: #F3C258;
+      --gold-deep: #FDE68A;
+      --gold-soft: rgba(217, 155, 38, 0.14);
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .navbar { background: rgba(13, 27, 22, 0.90); }
+    .nav-inner {
+      max-width: 1040px; margin: 0 auto; padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, #0D6E52, #083B2C);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #FFE08A; font-weight: 900;
+      box-shadow: 0 4px 12px rgba(13,110,82,0.25); flex-shrink: 0;
+    }
+    .brand-title { font-weight: 900; font-size: 17px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-badge {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold-deep); border: 1px solid rgba(217,155,38,0.38);
+    }
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .nav-tabs {
+      display: flex; align-items: center; gap: 5px;
+      padding: 4px; border-radius: 15px; background: var(--card-soft); border: 1px solid var(--border);
+    }
+    .nav-tab {
+      padding: 8px 15px; border-radius: 11px; font-size: 13.5px; font-weight: 800; transition: all 0.18s;
+      color: var(--muted); white-space: nowrap;
+    }
+    .nav-tab.active {
+      background: #0D6E52; color: #FFFFFF; box-shadow: 0 4px 12px rgba(13,110,82,0.28);
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card); font-size: 12.5px; font-weight: 700; white-space: nowrap;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 16px 48px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 22px; box-shadow: var(--shadow);
+    }
+
+    /* Defender Banner */
+    .defender-banner {
+      margin-bottom: 18px; padding: 16px 20px; border-radius: 20px;
+      background: linear-gradient(135deg, #093829 0%, #0E563F 60%, #173F31 100%);
+      border: 1.5px solid #F3C258; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(217, 155, 38, 0.16);
+    }
+    .defender-tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: rgba(243, 194, 88, 0.22); color: #FFE08A; font-size: 11.5px; font-weight: 800; margin-bottom: 4px;
+    }
+
+    /* Hero Lobby */
+    .hero-card {
+      border-radius: 28px; overflow: hidden; border: 1.5px solid rgba(217,155,38,0.38);
+      background: var(--card); box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .hero-top {
+      padding: 26px 26px 22px;
+      background: linear-gradient(135deg, #0D6E52 0%, #0A4F3A 55%, #072F23 100%);
+      color: #FFFFFF;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .pill-gold { background: rgba(243,194,88,0.2); color: #FFE08A; border: 1px solid rgba(243,194,88,0.45); }
+    .hero-h1 { font-size: clamp(22px, 3.5vw, 30px); font-weight: 900; margin-top: 10px; letter-spacing: -0.02em; }
+    .hero-p { font-size: 14px; color: #CBECE0; margin-top: 6px; }
+
+    .hero-body { padding: 22px 26px; display: grid; gap: 18px; }
+    .input-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .field-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; display: block; }
+    .input {
+      width: 100%; padding: 11px 14px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: var(--card-soft); color: var(--text);
+      font-size: 14px; font-weight: 700; outline: none;
+    }
+    .input:focus { border-color: var(--pine); }
+
+    /* Contract Selector Cards */
+    .contract-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+    .contract-card {
+      text-align: left; padding: 13px 15px; border-radius: 16px;
+      border: 2px solid var(--border); background: var(--card-soft);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      transition: all 0.16s;
+    }
+    .contract-card:hover { border-color: var(--pine); }
+    .contract-card.active {
+      border-color: var(--pine); background: var(--pine-soft);
+      box-shadow: 0 6px 18px rgba(13, 110, 82, 0.12);
+    }
+    .contract-card.hardcore.active {
+      border-color: #D99B26; background: var(--gold-soft);
+      box-shadow: 0 6px 20px rgba(217, 155, 38, 0.18);
+    }
+    .contract-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .contract-name { font-size: 13.5px; font-weight: 900; }
+    .contract-mult {
+      font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      background: #0D6E52; color: #FFF;
+    }
+    .contract-card.hardcore .contract-mult { background: #B91C1C; color: #FEF08A; }
+    .contract-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 14px;
+      background: #0D6E52; color: #FFFFFF; font-size: 15px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(13,110,82,0.28); transition: transform 0.15s, background 0.15s;
+    }
+    .btn-primary:hover:not(:disabled) { background: #148563; transform: translateY(-1px); }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 14px;
+      background: #D99B26; color: #FFFFFF; font-size: 14px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(217,155,38,0.26); transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-gold:hover:not(:disabled) { opacity: 0.93; transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--card);
+      font-size: 13px; font-weight: 700; transition: background 0.15s;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--pine-soft); border-color: var(--pine); }
+
+    /* Battle HUD */
+    .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hud-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-pine { background: #0D6E52; color: #FFF; padding: 4px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; }
+    .badge-gold { background: var(--gold-soft); color: var(--gold-deep); padding: 4px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; }
+    .badge-hardcore { background: rgba(185,28,28,0.14); color: #DC2626; border: 1px solid rgba(220,38,38,0.32); padding: 3px 9px; border-radius: 9px; font-size: 11.5px; font-weight: 900; }
+    html.dark .badge-hardcore { color: #FCA5A5; }
+    .hearts { display: flex; align-items: center; gap: 4px; font-size: 18px; }
+    .stage-track { display: grid; gap: 5px; margin-top: 6px; }
+    .stage-dot { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.25); transition: all 0.25s; }
+    .stage-dot.done { background: #0D6E52; }
+    .stage-dot.active { background: #D99B26; box-shadow: 0 0 0 3px rgba(217,155,38,0.25); }
+
+    .mascot-bar {
+      margin: 14px 0; padding: 12px 16px; border-radius: 18px;
+      background: var(--pine-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .timer-box {
+      padding: 7px 14px; border-radius: 12px; background: var(--card);
+      border: 1px solid var(--border); font-family: ui-monospace, monospace;
+      font-weight: 900; font-size: 16px; color: var(--pine); flex-shrink: 0;
+    }
+    .timer-box.urgent { background: var(--rose); color: #FFF; border-color: var(--rose); animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    .stem { font-size: clamp(17px, 2.4vw, 20px); font-weight: 800; margin: 14px 0 18px; line-height: 1.55; }
+    .hint-box {
+      margin-bottom: 16px; padding: 12px 15px; border-radius: 14px;
+      background: var(--gold-soft); border: 1px solid rgba(217,155,38,0.45);
+      color: var(--gold-deep); font-size: 13.5px;
+    }
+    .opt-list { display: grid; gap: 11px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 15px 16px; border-radius: 16px;
+      border: 2px solid var(--border); background: var(--card);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pine); background: var(--pine-soft); }
+    .opt-btn.best { border-color: #10B981; background: var(--emerald-soft); }
+    .opt-btn.partial { border-color: #F59E0B; background: var(--gold-soft); }
+    .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); }
+    .opt-btn.dim { opacity: 0.55; }
+    .opt-left { display: flex; align-items: center; gap: 12px; }
+    .opt-idx {
+      width: 32px; height: 32px; border-radius: 10px; background: var(--card-soft);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; flex-shrink: 0;
+    }
+    .opt-btn.best .opt-idx { background: #059669; color: #FFF; border-color: #059669; }
+    .opt-btn.wrong .opt-idx { background: var(--rose); color: #FFF; border-color: var(--rose); }
+    .pitfall-pill {
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; flex-shrink: 0;
+    }
+    .pitfall-best { background: #059669; color: #FFF; }
+    .pitfall-partial { background: rgba(245,158,11,0.22); color: var(--gold-deep); }
+    .pitfall-wrong { background: rgba(225,29,72,0.15); color: var(--rose); }
+
+    .lifelines {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .reveal-box {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); display: grid; gap: 12px;
+    }
+    .yiren-box {
+      padding: 15px 18px; border-radius: 16px;
+      background: linear-gradient(90deg, var(--gold-soft), rgba(217,155,38,0.06));
+      border: 1px solid rgba(217,155,38,0.45);
+    }
+
+    /* Badges & Grids */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin: 18px 0; }
+    .kpi-item {
+      padding: 16px; border-radius: 18px; background: var(--card-soft);
+      border: 1px solid var(--border); text-align: center;
+    }
+    .kpi-val { font-size: 26px; font-weight: 900; margin-top: 4px; }
+
+    .badge-wall-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+    .badge-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 13px;
+      border-radius: 15px; border: 1px solid var(--border); background: var(--card-soft);
+    }
+    .badge-item.unlocked {
+      background: linear-gradient(135deg, var(--gold-soft), var(--card));
+      border-color: rgba(217,155,38,0.55);
+    }
+    .badge-item.locked { opacity: 0.52; filter: grayscale(0.9); }
+
+    .poster-split {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; align-items: center; padding: 18px; border-radius: 20px;
+      border: 1.5px dashed rgba(217,155,38,0.48); background: var(--card-soft); margin: 18px 0;
+    }
+    .rank-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    .rank-table th { text-align: left; padding: 10px 12px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .rank-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .rank-row-me { background: var(--gold-soft); font-weight: 700; }
+
+    .diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+    .diag-card { padding: 16px; border-radius: 16px; background: var(--card-soft); border: 1px solid var(--border); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 90;
+      background: #0D6E52; color: #FFF; padding: 11px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 800; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      border: 1px solid #F3C258;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script id="yizhan-payload-data" type="application/json">{"arenaMeta":{"title":"现在完成时 · 英语实战闯关舱","subtitle":"一个语法点＋20 个高频词 · 8 关离线点选自测","sourceSummary":"AI 夜校第九课课堂材料：现在完成时与高频词随堂测","createdAt":"2026-12-03"},"defender":null,"seedLeaderboard":[{"name":"示例基准·高阶守门线","tag":"内置示例基准","score":1180,"alignment":90,"cleared":8,"isSample":true},{"name":"示例基准·稳健通关线","tag":"内置示例基准","score":880,"alignment":72,"cleared":8,"isSample":true},{"name":"示例基准·新手避坑线","tag":"内置示例基准","score":420,"alignment":35,"cleared":4,"isSample":true}],"diagnosis":{"targetSummary":"用两周时间把现在完成时和高频词练到敢开口：每天 10 分钟，跟 AI 短句对话","blindSpots":[{"title":"只背规则不开口","risk":"语法表背三遍，见到老外还是说不出 have been 和 went 的区别。","fix":"每天让 AI 出 3 道情景题考你，答错当场追问错在哪。"},{"title":"单词孤立背","risk":"abandon 抄十行，第二天忘九行，词和句子脱节。","fix":"把 20 个词放进你自己的句子里，让 AI 挑搭配错。"},{"title":"错题不复盘","risk":"错过的题下次还错，等于白做。","fix":"错题卡三天后让 AI 出相似题再考一遍。"}],"stopLossRules":["时间红线：每天超过 15 分钟就停，超量等于弃疗。","难度红线：连续三关全错，退回上一级重练，不硬扛。","方法红线：只输入不输出（只看不说）超过一周，立刻改成跟 AI 对话模式。"],"mvpNextStep":"今晚：把这页词表丢给 AI，让它用其中 8 个词编一段小对话，明早跟读一遍再让它考你。"},"questions":[{"id":"en-01","stageIndex":1,"phaseName":"找感觉","type":"true_false","difficulty":1,"timeLimitSec":40,"basePoints":100,"stem":"有人说了 I have lost my key。这句话的意思是：他现在手里没有钥匙，还不知道在哪。","options":[{"id":"T","text":"对，跟现在有关","pitfallTag":"最优杠杆解","scoreRatio":1},{"id":"F","text":"错，只是说过去的事","pitfallTag":"混淆一般过去时","scoreRatio":0}],"explanation":"现在完成时的核心＝过去的事影响现在。丢了钥匙这条影响延续到现在：没钥匙。","yirenComment":"别背术语，记一句话：完成时＝过去的事，现在的麻烦。","hint":"想想：说这句话的人现在能开门吗？","sourceTitle":"夜校九课·讲明白页","tags":["现在完成时","核心感觉"]},{"id":"en-02","stageIndex":2,"phaseName":"辨时态","type":"single_choice","difficulty":1,"timeLimitSec":45,"basePoints":110,"stem":"I have been to Shanghai. 和 I went to Shanghai last year. 的关键区别是？","options":[{"id":"A","text":"前者算现在的经历","pitfallTag":"最优杠杆解","scoreRatio":1},{"id":"B","text":"前者只说过去动作","pitfallTag":"混淆一般过去时","scoreRatio":0},{"id":"C","text":"前者强调刚发生","pitfallTag":"错认完成时","scoreRatio":0},{"id":"D","text":"前者指将来安排","pitfallTag":"时态乱配","scoreRatio":0}],"explanation":"have been to 是经历盘点（现在算数）；went last year 只报过去那一次动作。","yirenComment":"一个管经历，一个管往事——先问这句话跟现在有没有关系。","hint":"哪句话在说『你去过没过去过』这个现在的状态？","sourceTitle":"夜校九课·考考我页","tags":["完成时vs过去时"]},{"id":"en-03","stageIndex":3,"phaseName":"选路子","type":"ab_choice","difficulty":2,"timeLimitSec":50,"basePoints":120,"stem":"零基础想开口说英语，哪条路更容易走通？","options":[{"id":"A","text":"先把语法表背完再开口","pitfallTag":"哑巴英语老路","scoreRatio":0},{"id":"B","text":"跟 AI 用短句对话边说边问","pitfallTag":"最优杠杆解","scoreRatio":1}],"explanation":"语言是用的技能。先开口，错了 AI 会指出来，规则在纠错里自然长出来。","yirenComment":"语法是给说错的人准备的补丁，不是给不敢说的人的门槛。","hint":"回想你学骑自行车：是先背力学还是先上车？","sourceTitle":"夜校九课·提示词公式页","tags":["学习路径"]},{"id":"en-04","stageIndex":4,"phaseName":"高频词","type":"single_choice","difficulty":2,"timeLimitSec":45,"basePoints":130,"stem":"improve 是什么意思？","options":[{"id":"A","text":"变得更好","pitfallTag":"最优杠杆解","scoreRatio":1},{"id":"B","text":"放弃不管","pitfallTag":"形近混淆","scoreRatio":0},{"id":"C","text":"想象一下","pitfallTag":"词形脑补","scoreRatio":0},{"id":"D","text":"证明给出","pitfallTag":"词根乱套","scoreRatio":0}],"explanation":"improve＝改进、变好。im- 向内，prove 证明：让自己变好。","yirenComment":"背词别孤立背，配一句自己的话：I want to improve my English。","hint":"I want to improve my cooking. 是想让厨艺怎样？","sourceTitle":"夜校九课·20 高频词清单","tags":["词汇"]},{"id":"en-05","stageIndex":5,"phaseName":"判对错","type":"true_false","difficulty":3,"timeLimitSec":45,"basePoints":140,"stem":"I have been to Shanghai. 意思是：我现在正在上海。","options":[{"id":"T","text":"对，人就在上海","pitfallTag":"误读经历句","scoreRatio":0},{"id":"F","text":"错，是说去过","pitfallTag":"最优杠杆解","scoreRatio":1}],"explanation":"have been to＝去过（现在已回）；人还在某地用 have been in 或直说 I am in Shanghai。","yirenComment":"been to 是打卡记录，been in 才是定位共享。","hint":"如果他现在在上海，这句话该怎么说？","sourceTitle":"夜校九课·讲明白页","tags":["现在完成时"]},{"id":"en-06","stageIndex":6,"phaseName":"配already","type":"single_choice","difficulty":3,"timeLimitSec":55,"basePoints":150,"stem":"already（已经）最常跟哪种说法手拉手？","options":[{"id":"A","text":"已经做完","pitfallTag":"最优杠杆解","scoreRatio":1},{"id":"B","text":"正在做","pitfallTag":"进行时混用","scoreRatio":0},{"id":"C","text":"准备做","pitfallTag":"将来混用","scoreRatio":0},{"id":"D","text":"以前常常做","pitfallTag":"过去习惯混用","scoreRatio":0}],"explanation":"already 配完成时：I have already finished my homework。","yirenComment":"already 出现，前面八成站着 have/has——这就是搭配的感觉。","hint":"『我已经吃完了』用英语，have 后面接什么状态？","sourceTitle":"夜校九课·高频词搭配","tags":["搭配"]},{"id":"en-07","stageIndex":7,"phaseName":"depend","type":"single_choice","difficulty":4,"timeLimitSec":40,"basePoints":160,"stem":"It depends ___ the weather. 空格该填哪个词？","options":[{"id":"A","text":"on","pitfallTag":"最优杠杆解","scoreRatio":1},{"id":"B","text":"in","pitfallTag":"介词乱配","scoreRatio":0},{"id":"C","text":"at","pitfallTag":"介词乱配","scoreRatio":0},{"id":"D","text":"for","pitfallTag":"介词乱配","scoreRatio":0}],"explanation":"depend on 是固定搭配：取决于。整块记，别拆单词记。","yirenComment":"高频词要连着它的介词一起背，一个块一个块地搬。","hint":"中文说『依赖』，那个『于』对应英语哪个介词？","sourceTitle":"夜校九课·20 高频词清单","tags":["固定搭配"]},{"id":"en-08","stageIndex":8,"phaseName":"压轴关","type":"single_choice","difficulty":5,"timeLimitSec":80,"basePoints":200,"stem":"He ___ in Wuhan since 2019, and he ___ the city change a lot. 两个空格怎么填最准？","options":[{"id":"A","text":"has lived 加 has seen","pitfallTag":"最优杠杆解","scoreRatio":1},{"id":"B","text":"lives 加 sees","pitfallTag":"时态全错","scoreRatio":0},{"id":"C","text":"has lived 加 saw","pitfallTag":"后半句塌腰","scoreRatio":0},{"id":"D","text":"lived 加 has seen","pitfallTag":"口语将就解","scoreRatio":0.4}],"explanation":"since 2019 贯穿到现在，两空都该用现在完成时（has lived / has seen）；D 的第一空 lived 把时间断在过去，意思勉强能懂，属于将就说法不是准说法。","yirenComment":"since 是个钩子，从过去勾到现在——被它勾住的动词全用完成时。","hint":"两件事是不是都从 2019 延续到今天？那就都别用过去式。","sourceTitle":"夜校九课·闭环收口","tags":["综合","压轴"]}]}</script>
+
+  <script>
+    (function () {
+      // 在挂载任何 DOM 前捕获纯净 HTML 外壳，用于本地一键导出「带守擂战绩的同卷挑战文件 (.html)」
+      const PRISTINE_HTML_SHELL = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const rawJsonEl = document.getElementById('yizhan-payload-data');
+      const PAYLOAD = JSON.parse(rawJsonEl.textContent);
+
+      const QUESTION_SIG = (PAYLOAD.questions || []).map(q => q.id || '').join('_').slice(0, 64);
+      const STORAGE_KEY = 'yizhan_skill_records_' + (PAYLOAD.arenaMeta?.title || 'default') + '__' + QUESTION_SIG;
+      const USER_PREF_KEY = 'yizhan_skill_user_pref';
+      const THEME_KEY = 'yizhan_skill_dark';
+
+      // 同卷三档应战模式（保持考题 100% 相同以确保同卷比拼公平，通过容错率与倍率形成策略梯度）
+      const CONTRACTS = {
+        escort: {
+          id: 'escort',
+          name: '🌱 观潮护航模式',
+          mult: 1.0,
+          multText: '1.00x 标准分',
+          hearts: 3,
+          cutFakeWind: 1,
+          yirenHint: 2,
+          extraTime: 1,
+          shortBadge: '护航 1.00x',
+          desc: '3 颗红心 + 额外多配 1 次底层逻辑锦囊（共 2 次），适合入门稳健摸底'
+        },
+        standard: {
+          id: 'standard',
+          name: '⚓ 实操标准模式',
+          mult: 1.08,
+          multText: '1.08x 积分加成',
+          hearts: 3,
+          cutFakeWind: 1,
+          yirenHint: 1,
+          extraTime: 1,
+          shortBadge: '实操 1.08x',
+          desc: '标准 3 颗红心 + 全套 3 张策略锦囊，均衡冲击本卷高分'
+        },
+        hardcore: {
+          id: 'hardcore',
+          name: '🔥 高倍硬核挑战',
+          mult: 1.2,
+          multText: '1.20x 高倍加成',
+          hearts: 2,
+          cutFakeWind: 0,
+          yirenHint: 1,
+          extraTime: 1,
+          shortBadge: '🔥 硬核 1.20x',
+          desc: '仅 2 颗红心容错 + 禁用「排除干扰项」锦囊，通关可点亮传说【硬核破局王】勋章'
+        }
+      };
+
+      const savedPref = JSON.parse(
+        localStorage.getItem(USER_PREF_KEY) || '{"name":"挑战者","tag":"实战推演","contract":"standard"}'
+      );
+      const localHistory = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      const state = {
+        tab: 'arena', // 'arena' | 'leaderboard'
+        dark: localStorage.getItem(THEME_KEY) === '1',
+        phase: 'lobby', // 'lobby' | 'playing' | 'summary'
+        userName: savedPref.name || '挑战者',
+        userTag: savedPref.tag || '实战推演',
+        contractId: CONTRACTS[savedPref.contract] ? savedPref.contract : 'standard',
+        stageIdx: 0,
+        hearts: 3,
+        maxHearts: 3,
+        lifelinesUsedCount: 0,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        passedCount: 0,
+        answeredCount: 0,
+        alignSum: 0,
+        lifelines: { cutFakeWind: 1, yirenHint: 1, extraTime: 1 },
+        eliminatedIds: [],
+        hintShown: false,
+        timeLeft: 45,
+        answered: null,
+        wrongItems: [],
+        runBadges: [],
+        posterUrl: '',
+        toastMsg: ''
+      };
+
+      let timerId = null;
+
+      function showToast(msg) {
+        state.toastMsg = msg;
+        render();
+        setTimeout(() => {
+          if (state.toastMsg === msg) {
+            state.toastMsg = '';
+            render();
+          }
+        }, 2800);
+      }
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      const ALLOWED_SOURCE_EXACT_HOSTS = new Set([
+        'scys.com',
+        'wx.zsxq.com',
+        't.zsxq.com',
+        'articles.zsxq.com',
+        'feishu.cn',
+        'larksuite.com',
+        'docs.qq.com',
+        'mp.weixin.qq.com',
+        'yuque.com'
+      ]);
+      const ALLOWED_SOURCE_HOST_SUFFIXES = [
+        '.scys.com',
+        '.feishu.cn',
+        '.larksuite.com',
+        '.yuque.com'
+      ];
+      const BLOCKED_EXECUTABLE_EXT_RE =
+        /\.(?:exe|msi|msp|bat|cmd|ps1|psm1|vbs|vbe|js|jse|mjs|cjs|wsf|wsh|hta|scr|pif|com|cpl|msc|jar|reg|lnk|url|iso|img|dmg|pkg|app|command|sh|bash|zsh|deb|rpm|apk|dll|sys|drv)$/i;
+
+      // 严格校验参考原文地址协议与公网可信来源（拒绝伪协议、本地路径、内网地址及可执行文件链接）
+      function sanitizeSafeSourceUrl(rawUrl) {
+        if (typeof rawUrl !== 'string') return '';
+        const trimmed = rawUrl.trim();
+        if (!trimmed || trimmed.length > 2048) return '';
+        if (/[\u0000-\u0020\u007F]/.test(trimmed)) return '';
+        if (!/^https:\/\//i.test(trimmed)) return '';
+        const authorityAndPath = trimmed.split(/[?#]/)[0];
+        if (authorityAndPath.includes('\\')) return '';
+
+        let parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch {
+          return '';
+        }
+        if (parsed.protocol !== 'https:') return '';
+        if (parsed.username || parsed.password) return '';
+        if (parsed.port !== '' && parsed.port !== '443') return '';
+
+        const host = (parsed.hostname || '').toLowerCase();
+        if (
+          !host ||
+          host.endsWith('.') ||
+          host === 'localhost' ||
+          host.startsWith('[') ||
+          host.endsWith(']')
+        ) {
+          return '';
+        }
+        const lastLabel = host.split('.').pop() || '';
+        if (/^\d+$/.test(lastLabel)) return '';
+        if (/\.(?:local|internal|lan|localhost|home|corp|arpa|invalid|test)$/.test(host)) {
+          return '';
+        }
+
+        const isAllowedHost =
+          ALLOWED_SOURCE_EXACT_HOSTS.has(host) ||
+          ALLOWED_SOURCE_HOST_SUFFIXES.some(
+            (suffix) => host.length > suffix.length && host.endsWith(suffix)
+          );
+        if (!isAllowedHost) return '';
+
+        let decodedPath = parsed.pathname || '/';
+        try {
+          decodedPath = decodeURIComponent(decodedPath);
+        } catch {
+          return '';
+        }
+        if (/[\u0000-\u001F\u007F]/.test(decodedPath)) return '';
+        if (
+          BLOCKED_EXECUTABLE_EXT_RE.test(decodedPath) ||
+          BLOCKED_EXECUTABLE_EXT_RE.test(parsed.pathname || '')
+        ) {
+          return '';
+        }
+        return parsed.href;
+      }
+
+      function sanitizeDownloadSegment(raw, fallback) {
+        const cleaned = String(raw || '')
+          .replace(/[\\/:*?"<>|\u0000-\u001F\u007F]/g, '')
+          .replace(/\.+/g, '.')
+          .replace(/^\.+|\.+$/g, '')
+          .trim()
+          .slice(0, 40);
+        return cleaned || fallback;
+      }
+
+      function mountSafeSourceAnchor() {
+        const slot = document.getElementById('source-anchor-slot');
+        if (!slot) return;
+        slot.replaceChildren();
+        if (state.tab !== 'arena' || state.phase !== 'playing' || !state.answered) return;
+        const q = PAYLOAD.questions[state.stageIdx];
+        if (!q) return;
+
+        const rawUrl = q.sourceUrl || PAYLOAD.arenaMeta?.defaultSourceUrl || '';
+        const safeUrl = sanitizeSafeSourceUrl(rawUrl);
+        const titleText = String(q.sourceTitle || PAYLOAD.arenaMeta?.sourceSummary || '').trim();
+
+        if (safeUrl) {
+          const link = document.createElement('a');
+          link.href = safeUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.referrerPolicy = 'no-referrer';
+          link.style.fontSize = '12.5px';
+          link.style.fontWeight = '800';
+          link.style.color = 'var(--pine)';
+          link.title = '点击在新标签页打开外部参考原文（将离开当前本地离线页面）';
+          link.textContent = `📖 参考原文：《${titleText || '查看来源原文'}》 ↗`;
+          slot.appendChild(link);
+        } else if (titleText) {
+          const span = document.createElement('span');
+          span.style.fontSize = '12px';
+          span.style.color = 'var(--muted)';
+          span.textContent = `📖 材料锚点：《${titleText}》`;
+          slot.appendChild(span);
+        }
+      }
+
+      // 六阶内联多图层金属矢量段位纹章（纯本地 SVG 几何绘制，零外部资源请求）
+      function getRankInfo(score, maxBasePossible) {
+        const ratio = score / Math.max(360, maxBasePossible);
+        if (ratio >= 0.92) return { code: 'Lv.6', title: '第一性原理宗师', bg1: '#991B1B', bg2: '#450A0A', rim: '#FEF08A' };
+        if (ratio >= 0.80) return { code: 'Lv.5', title: '深海领航导师', bg1: '#1E293B', bg2: '#090D16', rim: '#FDE68A' };
+        if (ratio >= 0.66) return { code: 'Lv.4', title: '乘风远航船长', bg1: '#065F46', bg2: '#042F2E', rim: '#FEF08A' };
+        if (ratio >= 0.50) return { code: 'Lv.3', title: '算账掌舵手', bg1: '#0D6E52', bg2: '#052E22', rim: '#F3C258' };
+        if (ratio >= 0.32) return { code: 'Lv.2', title: '破冰实干水手', bg1: '#78350F', bg2: '#451A03', rim: '#FCD34D' };
+        return { code: 'Lv.1', title: '观潮探索者', bg1: '#14532D', bg2: '#064E3B', rim: '#6EE7B7' };
+      }
+
+      function renderRankEmblemSvg(code, size) {
+        const sz = size || 34;
+        const map = {
+          'Lv.1': { bg1: '#14532D', bg2: '#064E3B', rim: '#6EE7B7', core: '#A7F3D0' },
+          'Lv.2': { bg1: '#78350F', bg2: '#451A03', rim: '#FCD34D', core: '#FDE68A' },
+          'Lv.3': { bg1: '#0D6E52', bg2: '#052E22', rim: '#FDE047', core: '#FEF08A' },
+          'Lv.4': { bg1: '#065F46', bg2: '#042F2E', rim: '#FEF08A', core: '#FFFBEB' },
+          'Lv.5': { bg1: '#1E293B', bg2: '#090D16', rim: '#FDE68A', core: '#38BDF8' },
+          'Lv.6': { bg1: '#991B1B', bg2: '#450A0A', rim: '#FEF08A', core: '#FDE047' }
+        };
+        const p = map[code] || map['Lv.3'];
+        const wings = (code === 'Lv.4' || code === 'Lv.5' || code === 'Lv.6')
+          ? `<path d="M12 24L2 17L6 29L3 36L14 39Z" fill="${p.rim}"/><path d="M52 24L62 17L58 29L61 36L50 39Z" fill="${p.rim}"/>`
+          : '';
+        let motif = `<path d="M32 16L36 27L47 31L36 35L32 46L28 35L17 31L28 27L32 16Z" fill="${p.rim}"/><circle cx="32" cy="31" r="4" fill="${p.core}"/>`;
+        if (code === 'Lv.1') {
+          motif = `<path d="M32 42V25M32 31C27 31 24 27 24 23C28 23 32 26 32 31ZM32 29C36 29 39 25 39 21C35 21 32 24 32 29Z" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/>`;
+        } else if (code === 'Lv.2') {
+          motif = `<circle cx="32" cy="20" r="3.5" stroke="${p.core}" stroke-width="2.5"/><path d="M32 24V43M25 28H39M21 35C21 41 26 44 32 44C38 44 43 41 43 35" stroke="${p.core}" stroke-width="2.5" stroke-linecap="round"/>`;
+        } else if (code === 'Lv.6') {
+          motif = `<path d="M21 18L26.5 22.5L32 15L37.5 22.5L43 18L41 24.5H23L21 18Z" fill="#FDE047"/><circle cx="32" cy="35" r="9" fill="#FDE047"/><circle cx="32" cy="32.5" r="1.6" fill="#991B1B"/><circle cx="29.5" cy="37" r="1.6" fill="#991B1B"/><circle cx="34.5" cy="37" r="1.6" fill="#991B1B"/>`;
+        }
+        return `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;vertical-align:middle;">${wings}<path d="M32 4L53 13V33C53 46.5 43.8 55.6 32 60C20.2 55.6 11 46.5 11 33V13L32 4Z" fill="${p.bg1}" stroke="${p.rim}" stroke-width="3.2" stroke-linejoin="round"/>${motif}</svg>`;
+      }
+
+      // 单卷 6 枚即时可点亮实战成就勋章评估器
+      function evaluateRunBadges(alignment, cleared) {
+        const total = PAYLOAD.questions.length;
+        const fullClear = state.hearts > 0 && cleared >= total;
+        const comboTarget = Math.min(5, total);
+        const defTarget = PAYLOAD.defender
+          ? Number(PAYLOAD.defender.score || 0)
+          : Number((PAYLOAD.seedLeaderboard && PAYLOAD.seedLeaderboard[0]?.score) || 999999);
+
+        return [
+          {
+            id: 'first_clear',
+            name: '首航告捷',
+            rarity: '翠玉勋章',
+            unlocked: fullClear,
+            desc: `完整闯过本卷全部 ${total} 道分岔关`
+          },
+          {
+            id: 'flawless',
+            name: '滴血未损',
+            rarity: '紫晶史诗',
+            unlocked: fullClear && state.hearts === state.maxHearts && state.lifelinesUsedCount === 0,
+            desc: '零扣血且零使用锦囊完美通关全卷'
+          },
+          {
+            id: 'combo_master',
+            name: '连击暴击',
+            rarity: '流金勋章',
+            unlocked: state.maxCombo >= comboTarget,
+            desc: `单局达成 ${comboTarget} 连对及以上暴击`
+          },
+          {
+            id: 'yiren_sync',
+            name: '第一性原理同频',
+            rarity: '紫晶史诗',
+            unlocked: state.answeredCount >= Math.min(4, total) && alignment >= 90,
+            desc: '本卷商业决策同频度达到 90% 及以上'
+          },
+          {
+            id: 'hardcore_king',
+            name: '硬核破局王',
+            rarity: '赤金传说',
+            unlocked: fullClear && state.contractId === 'hardcore',
+            desc: '开启「1.20x 高倍硬核挑战」模式成功通关'
+          },
+          {
+            id: 'beat_defender',
+            name: '破擂夺冠',
+            rarity: '赤金传说',
+            unlocked: state.score > defTarget,
+            desc: PAYLOAD.defender
+              ? `总分超越原守擂擂主「${PAYLOAD.defender.name}（${defTarget}分）」`
+              : `总分超越本卷高阶示例基准线（${defTarget}分）`
+          }
+        ];
+      }
+
+      function calcTimeLimit(q) {
+        const base = q.timeLimitSec || (q.difficulty >= 4 ? 75 : q.difficulty === 3 ? 60 : 48);
+        const totalChars = (q.stem || '').length + (q.options || []).reduce((s, o) => s + (o.text || '').length, 0);
+        const extra = Math.min(25, Math.max(0, Math.ceil((totalChars - 85) / 7)));
+        return base + extra;
+      }
+
+      function maxTheoreticalScore() {
+        return PAYLOAD.questions.reduce((s, q) => s + (q.basePoints || 120) * 1.4, 0);
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (state.phase !== 'playing' || state.answered) return;
+          state.timeLeft -= 1;
+          if (state.timeLeft <= 0) {
+            state.timeLeft = 0;
+            submitAnswer('__TIMEOUT__');
+          } else {
+            const tEl = document.getElementById('live-timer');
+            if (tEl) {
+              tEl.textContent = state.timeLeft + 's';
+              tEl.className = 'timer-box' + (state.timeLeft <= 8 ? ' urgent' : '');
+            }
+          }
+        }, 1000);
+      }
+
+      function startGame() {
+        const contract = CONTRACTS[state.contractId] || CONTRACTS.standard;
+        localStorage.setItem(
+          USER_PREF_KEY,
+          JSON.stringify({ name: state.userName, tag: state.userTag, contract: state.contractId })
+        );
+        state.phase = 'playing';
+        state.stageIdx = 0;
+        state.hearts = contract.hearts;
+        state.maxHearts = contract.hearts;
+        state.lifelinesUsedCount = 0;
+        state.score = 0;
+        state.combo = 0;
+        state.maxCombo = 0;
+        state.correctCount = 0;
+        state.passedCount = 0;
+        state.answeredCount = 0;
+        state.alignSum = 0;
+        state.lifelines = {
+          cutFakeWind: contract.cutFakeWind,
+          yirenHint: contract.yirenHint,
+          extraTime: contract.extraTime
+        };
+        state.eliminatedIds = [];
+        state.hintShown = false;
+        state.answered = null;
+        state.wrongItems = [];
+        state.runBadges = [];
+        state.posterUrl = '';
+        state.timeLeft = calcTimeLimit(PAYLOAD.questions[0]);
+        render();
+        startTimer();
+      }
+
+      function submitAnswer(optId) {
+        if (state.answered) return;
+        clearInterval(timerId);
+        const contract = CONTRACTS[state.contractId] || CONTRACTS.standard;
+        const q = PAYLOAD.questions[state.stageIdx];
+        const chosen = q.options.find(o => o.id === optId);
+        const ratio = chosen ? Number(chosen.scoreRatio || 0) : 0;
+        const rawBase = q.basePoints || (100 + (q.difficulty - 1) * 30);
+        const base = Math.round(rawBase * contract.mult);
+
+        let points = 0;
+        let outcome = 'wrong';
+        if (ratio === 1) {
+          outcome = 'correct';
+          state.combo += 1;
+          state.maxCombo = Math.max(state.maxCombo, state.combo);
+          state.correctCount += 1;
+          state.passedCount += 1;
+          const mult = state.combo >= 5 ? 1.5 : state.combo >= 3 ? 1.25 : state.combo >= 2 ? 1.1 : 1.0;
+          const speedBonus = Math.round(base * 0.2 * (state.timeLeft / Math.max(1, calcTimeLimit(q))));
+          points = Math.round(base * mult + speedBonus);
+        } else if (ratio > 0) {
+          outcome = 'partial';
+          state.combo = 0;
+          state.passedCount += 1;
+          points = Math.round(base * ratio);
+        } else {
+          outcome = 'wrong';
+          state.hearts = Math.max(0, state.hearts - 1);
+          state.combo = 0;
+          const bestOpt = q.options.find(o => Number(o.scoreRatio) === 1);
+          state.wrongItems.push({
+            stem: q.stem,
+            chosenText: optId === '__TIMEOUT__' ? '思考超时未作答' : (chosen ? chosen.text : ''),
+            bestText: bestOpt ? bestOpt.text : '',
+            explanation: q.explanation,
+            yirenComment: q.yirenComment,
+            sourceTitle: q.sourceTitle,
+            sourceUrl: sanitizeSafeSourceUrl(q.sourceUrl || PAYLOAD.arenaMeta?.defaultSourceUrl || '')
+          });
+        }
+
+        state.score += points;
+        state.answeredCount += 1;
+        state.alignSum += ratio;
+        state.answered = { chosenId: optId, outcome, pointsEarned: points };
+        if (state.hearts <= 0) {
+          finishGame();
+          return;
+        }
+        render();
+      }
+
+      function nextStage() {
+        if (!state.answered) return;
+        const isLast = state.stageIdx >= PAYLOAD.questions.length - 1;
+        if (state.hearts <= 0 || isLast) {
+          finishGame();
+          return;
+        }
+        state.stageIdx += 1;
+        state.eliminatedIds = [];
+        state.hintShown = false;
+        state.answered = null;
+        state.timeLeft = calcTimeLimit(PAYLOAD.questions[state.stageIdx]);
+        render();
+        startTimer();
+      }
+
+      function finishGame() {
+        clearInterval(timerId);
+        state.phase = 'summary';
+        const alignment = Math.round((state.alignSum / Math.max(1, state.answeredCount)) * 100);
+        const cleared = state.passedCount;
+        state.runBadges = evaluateRunBadges(alignment, cleared);
+        const unlockedBadges = state.runBadges.filter(b => b.unlocked);
+
+        const rec = {
+          name: state.userName,
+          tag: state.userTag,
+          score: state.score,
+          alignment,
+          cleared,
+          contractId: state.contractId,
+          badgeCount: unlockedBadges.length,
+          isMe: true,
+          ts: Date.now()
+        };
+        localHistory.push(rec);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(localHistory.slice(-30)));
+        state.posterUrl = generateCanvasPoster(alignment, cleared, unlockedBadges) || '';
+        render();
+      }
+
+      function useLifeline(kind) {
+        if (state.answered || state.lifelines[kind] <= 0) return;
+        const q = PAYLOAD.questions[state.stageIdx];
+        if (kind === 'cutFakeWind') {
+          const wrongs = q.options.filter(o => Number(o.scoreRatio) === 0).map(o => o.id);
+          state.eliminatedIds = wrongs.slice(0, wrongs.length >= 3 ? 2 : 1);
+        } else if (kind === 'yirenHint') {
+          state.hintShown = true;
+        } else if (kind === 'extraTime') {
+          state.timeLeft += 30;
+        }
+        state.lifelines[kind] -= 1;
+        state.lifelinesUsedCount += 1;
+        render();
+      }
+
+      function toSafeJsonScript(obj) {
+        return JSON.stringify(obj)
+          .replace(/</g, '\\u003c')
+          .replace(/>/g, '\\u003e')
+          .replace(/&/g, '\\u0026')
+          .replace(/\u2028/g, '\\u2028')
+          .replace(/\u2029/g, '\\u2029');
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const byteStr = atob(parts[1] || '');
+        const arr = new Uint8Array(byteStr.length);
+        for (let i = 0; i < byteStr.length; i++) {
+          arr[i] = byteStr.charCodeAt(i);
+        }
+        return new Blob([arr], { type: 'image/png' });
+      }
+
+      function getMergedLocalLeaderboard() {
+        const map = new Map();
+        const pushRec = (r) => {
+          if (!r || !r.name) return;
+          const prev = map.get(r.name);
+          if (!prev || Number(r.score) > Number(prev.score)) {
+            map.set(r.name, {
+              ...r,
+              isDefender: Boolean(prev?.isDefender || r.isDefender),
+              isSampleSeed: Boolean(r.isSample || r.isSampleSeed) && !r.isDefender
+            });
+          } else if (r.isDefender && prev) {
+            prev.isDefender = true;
+            prev.isSampleSeed = false;
+          }
+        };
+        (PAYLOAD.seedLeaderboard || []).forEach(r => pushRec({ ...r, isSampleSeed: true }));
+        if (PAYLOAD.defender) pushRec({ ...PAYLOAD.defender, isDefender: true, isSampleSeed: false });
+        localHistory.forEach(r => pushRec({ ...r, isSampleSeed: false }));
+        return Array.from(map.values()).sort((a, b) => b.score - a.score);
+      }
+
+      function exportDefenderHtml() {
+        const alignment = state.answeredCount > 0
+          ? Math.round((state.alignSum / Math.max(1, state.answeredCount)) * 100)
+          : (localHistory[localHistory.length - 1]?.alignment || 85);
+        const bestLocal = localHistory.filter(r => r.name === state.userName).sort((a, b) => b.score - a.score)[0];
+        const finalScore = state.phase === 'summary' ? state.score : (bestLocal ? bestLocal.score : state.score);
+        const cleared = state.phase === 'summary'
+          ? state.passedCount
+          : (bestLocal ? bestLocal.cleared : PAYLOAD.questions.length);
+        const contractId = state.phase === 'summary' ? state.contractId : (bestLocal?.contractId || state.contractId);
+
+        const nextPayload = JSON.parse(JSON.stringify(PAYLOAD));
+        if (nextPayload.arenaMeta && typeof nextPayload.arenaMeta === 'object') {
+          if ('defaultSourceUrl' in nextPayload.arenaMeta) {
+            const safeDefault = sanitizeSafeSourceUrl(nextPayload.arenaMeta.defaultSourceUrl);
+            if (safeDefault) nextPayload.arenaMeta.defaultSourceUrl = safeDefault;
+            else delete nextPayload.arenaMeta.defaultSourceUrl;
+          }
+        }
+        if (Array.isArray(nextPayload.questions)) {
+          nextPayload.questions.forEach(item => {
+            if (item && typeof item === 'object' && 'sourceUrl' in item) {
+              const safeQUrl = sanitizeSafeSourceUrl(item.sourceUrl);
+              if (safeQUrl) item.sourceUrl = safeQUrl;
+              else delete item.sourceUrl;
+            }
+          });
+        }
+        const defRec = {
+          name: state.userName,
+          tag: state.userTag,
+          score: finalScore,
+          alignment,
+          cleared,
+          contractId,
+          totalStages: PAYLOAD.questions.length,
+          isDefender: true
+        };
+        nextPayload.defender = defRec;
+        nextPayload.seedLeaderboard = getMergedLocalLeaderboard().map(x => ({
+          name: x.name,
+          tag: x.tag,
+          score: x.score,
+          alignment: x.alignment,
+          cleared: x.cleared,
+          contractId: x.contractId,
+          isSample: Boolean(x.isSample || x.isSampleSeed)
+        }));
+
+        const safeNextJson = toSafeJsonScript(nextPayload);
+        JSON.parse(safeNextJson);
+        const updatedHtml = PRISTINE_HTML_SHELL.replace(
+          /<script id="yizhan-payload-data" type="application\/json">[\s\S]*?<\/script>/,
+          function () {
+            return '<script id="yizhan-payload-data" type="application/json">' + safeNextJson + '<\/script>';
+          }
+        );
+
+        const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeTitle = sanitizeDownloadSegment(PAYLOAD.arenaMeta?.title, '实战闯关');
+        const safeUser = sanitizeDownloadSegment(state.userName, '挑战者');
+        a.href = url;
+        a.download = `【守擂挑战】${safeTitle}_擂主${safeUser}_${finalScore}分.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('👑 已导出带守擂战绩的单文件挑战卷 (.html)！');
+      }
+
+      // 纯本地绘制 2x 高清流金战报海报（纵向渐变极速 <80ms，零外部请求）
+      function generateCanvasPoster(alignment, cleared, unlockedBadges) {
+        const W = 1080, H = 1500;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        if (!ctx) return '';
+        const font = '"PingFang SC", "Microsoft YaHei", sans-serif';
+        const contract = CONTRACTS[state.contractId] || CONTRACTS.standard;
+
+        const rRect = (x, y, w, h, r) => {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        };
+
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#07271D'); grad.addColorStop(0.5, '#0C4332'); grad.addColorStop(1, '#061E16');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+        rRect(36, 36, W - 72, H - 72, 34);
+        ctx.strokeStyle = 'rgba(217,155,38,0.68)'; ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.textAlign = 'center';
+        rRect(W / 2 - 240, 80, 480, 48, 24);
+        ctx.fillStyle = 'rgba(217,155,38,0.20)'; ctx.fill();
+        ctx.fillStyle = '#FFE08A'; ctx.font = 'bold 22px ' + font;
+        ctx.fillText('项目避坑与实战认知陪练 · 结算战报', W / 2, 112);
+
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 66px ' + font;
+        ctx.fillText('亦 战 到 底', W / 2, 200);
+        ctx.fillStyle = '#9ED5C3'; ctx.font = '600 23px ' + font;
+        ctx.fillText((PAYLOAD.arenaMeta?.title || '学习自测特训').slice(0, 32), W / 2, 248);
+
+        const rank = getRankInfo(state.score, maxTheoreticalScore());
+        rRect(84, 282, W - 168, 204, 26);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(243,194,88,0.38)'; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.textAlign = 'left';
+        rRect(120, 308, 300, 38, 19);
+        ctx.fillStyle = state.contractId === 'hardcore' ? 'rgba(185,28,28,0.45)' : 'rgba(16,185,129,0.25)';
+        ctx.fill();
+        ctx.fillStyle = '#FFE08A'; ctx.font = 'bold 19px ' + font;
+        ctx.fillText(`${contract.name} (${contract.multText})`, 138, 334);
+
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 42px ' + font;
+        ctx.fillText(`${state.userName.slice(0, 12)} · ${rank.code} ${rank.title}`, 120, 400);
+        ctx.fillStyle = '#F3C258'; ctx.font = '600 22px ' + font;
+        ctx.fillText(`标签：${state.userTag}  |  本卷同卷守擂记录已归档`, 120, 448);
+
+        // 右侧纯矢量金属星冠盾牌
+        const cx = W - 176, cy = 384, rad = 58;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - rad);
+        ctx.lineTo(cx + rad * 0.82, cy - rad * 0.58);
+        ctx.lineTo(cx + rad * 0.82, cy + rad * 0.22);
+        ctx.quadraticCurveTo(cx + rad * 0.72, cy + rad * 0.78, cx, cy + rad);
+        ctx.quadraticCurveTo(cx - rad * 0.72, cy + rad * 0.78, cx - rad * 0.82, cy + rad * 0.22);
+        ctx.lineTo(cx - rad * 0.82, cy - rad * 0.58);
+        ctx.closePath();
+        ctx.fillStyle = rank.bg1; ctx.fill();
+        ctx.strokeStyle = rank.rim; ctx.lineWidth = 3.8; ctx.stroke();
+        ctx.fillStyle = '#FFE08A'; ctx.font = '900 24px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('★', cx, cy - 6);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 21px sans-serif';
+        ctx.fillText(rank.code, cx, cy + 30);
+        ctx.restore();
+
+        // 双核大奖章
+        const halfW = (W - 168 - 28) / 2;
+        ctx.textAlign = 'center';
+        rRect(84, 512, halfW, 220, 26);
+        ctx.fillStyle = 'rgba(13,110,82,0.45)'; ctx.fill();
+        ctx.fillStyle = '#A7F3D0'; ctx.font = 'bold 24px ' + font;
+        ctx.fillText('本卷试炼战力分', 84 + halfW / 2, 566);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 76px ' + font;
+        ctx.fillText(String(state.score), 84 + halfW / 2, 660);
+        ctx.fillStyle = 'rgba(167,243,208,0.8)'; ctx.font = '600 19px ' + font;
+        ctx.fillText(`含 ${contract.multText} 与连击加成`, 84 + halfW / 2, 704);
+
+        const rx = 84 + halfW + 28;
+        rRect(rx, 512, halfW, 220, 26);
+        ctx.fillStyle = 'rgba(217,155,38,0.28)'; ctx.fill();
+        ctx.strokeStyle = '#F3C258'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#FDE68A'; ctx.font = 'bold 24px ' + font;
+        ctx.fillText('第一性原理同频度', rx + halfW / 2, 566);
+        ctx.fillStyle = '#FFE08A'; ctx.font = '900 76px ' + font;
+        ctx.fillText(alignment + '%', rx + halfW / 2, 660);
+
+        // 三维指标
+        const colW = (W - 168 - 40) / 3;
+        [
+          ['闯关进度', `${cleared} / ${PAYLOAD.questions.length} 关`],
+          ['精准决策', `${state.correctCount} / ${state.answeredCount} 题`],
+          ['最高连击', `${state.maxCombo} 连暴击`]
+        ].forEach((it, idx) => {
+          const sx = 84 + idx * (colW + 20);
+          rRect(sx, 756, colW, 118, 22);
+          ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill();
+          ctx.fillStyle = '#A7F3D0'; ctx.font = '600 21px ' + font;
+          ctx.fillText(it[0], sx + colW / 2, 800);
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '900 33px ' + font;
+          ctx.fillText(it[1], sx + colW / 2, 850);
+        });
+
+        // 本卷点亮实战勋章横栏
+        const badgeTop = 898;
+        rRect(84, badgeTop, W - 168, 122, 24);
+        ctx.fillStyle = 'rgba(217,155,38,0.12)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(243,194,88,0.4)'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFE08A'; ctx.font = 'bold 20px ' + font;
+        ctx.fillText('🏅 本卷点亮实战荣耀勋章（按稀有度前 3）：', 116, badgeTop + 38);
+
+        const rarityOrder = { '赤金传说': 4, '紫晶史诗': 3, '流金勋章': 2, '翠玉勋章': 1 };
+        const topBadges = (unlockedBadges || [])
+          .slice()
+          .sort((a, b) => (rarityOrder[b.rarity] || 0) - (rarityOrder[a.rarity] || 0))
+          .slice(0, 3);
+        if (topBadges.length === 0) {
+          ctx.fillStyle = '#ECFDF5'; ctx.font = '600 21px ' + font;
+          ctx.fillText('🌱 完整通关或开启高倍挑战模式，即可点亮本卷专属实战勋章！', 116, badgeTop + 84);
+        } else {
+          const pw = (W - 232 - 32) / 3;
+          topBadges.forEach((b, i) => {
+            const px = 116 + i * (pw + 16);
+            rRect(px, badgeTop + 54, pw, 48, 14);
+            ctx.fillStyle = b.rarity === '赤金传说' ? 'rgba(185,28,28,0.52)' : 'rgba(13,110,82,0.55)';
+            ctx.fill();
+            ctx.strokeStyle = '#F3C258'; ctx.lineWidth = 1.4; ctx.stroke();
+            ctx.fillStyle = '#FFE08A'; ctx.font = 'bold 19px ' + font; ctx.textAlign = 'center';
+            ctx.fillText('★ ' + b.name, px + pw / 2, badgeTop + 85);
+          });
+        }
+
+        // MVP 行动签
+        const mvpTop = 1044;
+        rRect(84, mvpTop, W - 168, 224, 24);
+        ctx.fillStyle = 'rgba(253,246,231,0.08)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(217,155,38,0.38)'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#F7C95C'; ctx.font = 'bold 24px ' + font;
+        ctx.fillText('🧭 学习方法 · 48 小时小行动（MVP）：', 118, mvpTop + 48);
+        ctx.fillStyle = '#ECFDF5'; ctx.font = '500 23px ' + font;
+        const tip = '“' + (PAYLOAD.diagnosis?.mvpNextStep || '先完成最小闭环手动跑通首单，再放大规模。') + '”';
+        const lines = [];
+        let cur = '';
+        for (const ch of tip) {
+          if (ctx.measureText(cur + ch).width > W - 236) { lines.push(cur); cur = ch; }
+          else cur += ch;
+        }
+        if (cur) lines.push(cur);
+        lines.slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 118, mvpTop + 96 + i * 38));
+
+        // 底部材料溯源说明栏（仅渲染用户材料元信息，无任何固定外部导流）
+        const footY = 1294;
+        rRect(84, footY, W - 168, 128, 24);
+        ctx.fillStyle = 'rgba(0,0,0,0.30)'; ctx.fill();
+        ctx.fillStyle = '#F3C258'; ctx.font = 'bold 23px ' + font;
+        ctx.fillText('先算清最小闭环（MVP）与先补方法 · 再投时间', 116, footY + 50);
+        ctx.fillStyle = '#9ED5C3'; ctx.font = '500 19px ' + font;
+        const srcSummary = (PAYLOAD.arenaMeta?.sourceSummary || '本地项目方案与业务材料推演').slice(0, 44);
+        ctx.fillText(`本卷溯源材料：${srcSummary}`, 116, footY + 92);
+
+        return c.toDataURL('image/png');
+      }
+
+      // 键盘快捷键 1~4 与 Enter
+      window.addEventListener('keydown', (e) => {
+        if (state.tab !== 'arena' || state.phase !== 'playing') return;
+        const q = PAYLOAD.questions[state.stageIdx];
+        if (!state.answered) {
+          const idx = ['1', '2', '3', '4'].indexOf(e.key);
+          if (idx !== -1 && q.options[idx] && !state.eliminatedIds.includes(q.options[idx].id)) {
+            e.preventDefault();
+            submitAnswer(q.options[idx].id);
+          }
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextStage();
+        }
+      });
+
+      function renderLeaderboardView() {
+        const localRows = getMergedLocalLeaderboard();
+        const maxPossible = maxTheoreticalScore();
+
+        return `
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <div>
+                <h2 style="font-size:21px;font-weight:900;">🏆 本卷同卷守擂排行榜（纯本地离线运行）</h2>
+                <p style="font-size:13px;color:var(--muted);margin-top:2px;">
+                  记录保存在当前浏览器本地存储中；带有「示例基准」标识的行仅为本卷预设难度参照，非真实玩家实时数据
+                </p>
+              </div>
+              <button class="btn-gold" style="padding:10px 18px;font-size:13px;" data-action="export-defender">
+                👑 导出带当前守擂战绩的同卷挑战文件 (.html)
+              </button>
+            </div>
+
+            <table class="rank-table">
+              <thead>
+                <tr>
+                  <th>名次</th>
+                  <th>挑战者</th>
+                  <th>本卷段位</th>
+                  <th>闯关数</th>
+                  <th>决策同频度</th>
+                  <th>本卷战力分</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${localRows.map((r, i) => {
+                  const rk = getRankInfo(Number(r.score || 0), maxPossible);
+                  return `
+                    <tr class="${r.name === state.userName && !r.isSampleSeed ? 'rank-row-me' : ''}">
+                      <td><strong>${i === 0 ? '🥇 榜首' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)}</strong></td>
+                      <td>
+                        <strong>${esc(r.name)}</strong>
+                        ${r.isDefender ? '<span class="brand-badge" style="margin-left:6px;">守擂发起人</span>' : ''}
+                        ${r.isSampleSeed && !r.isDefender ? '<span class="brand-badge" style="margin-left:6px;opacity:0.85;">示例基准</span>' : ''}
+                        ${r.contractId === 'hardcore' ? '<span class="badge-hardcore" style="margin-left:5px;">🔥硬核 1.20x</span>' : ''}
+                        <div style="font-size:11.5px;color:var(--muted);">${esc(r.tag || '')}</div>
+                      </td>
+                      <td>
+                        <div style="display:inline-flex;align-items:center;gap:6px;">
+                          ${renderRankEmblemSvg(rk.code, 26)}
+                          <span style="font-size:12.5px;font-weight:800;">${rk.code} ${rk.title}</span>
+                        </div>
+                      </td>
+                      <td>${Number(r.cleared || 0)} / ${PAYLOAD.questions.length} 关</td>
+                      <td style="color:var(--gold-deep);font-weight:800;">${Number(r.alignment || 0)}%</td>
+                      <td style="color:var(--pine);font-weight:900;font-size:16px;">${Number(r.score || 0).toLocaleString()}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderLobbyView() {
+        const def = PAYLOAD.defender;
+        return `
+          ${def ? `
+            <div class="defender-banner">
+              <div>
+                <span class="defender-tag">⚔️ 同卷守擂挑战模式 ${def.contractId === 'hardcore' ? '· 🔥 高倍硬核纪录' : ''}</span>
+                <div style="font-size:18px;font-weight:900;">
+                  守擂发起人「${esc(def.name)}」在本卷创下 <span style="color:#FFE08A;">${Number(def.score || 0)} 分</span>（决策同频度 ${Number(def.alignment || 0)}%）！
+                </div>
+                <div style="font-size:12.5px;color:#CBECE0;margin-top:3px;">
+                  你将作答完全相同的 ${PAYLOAD.questions.length} 道分岔题，破纪录后可导出更新后的守擂挑战文件。
+                </div>
+              </div>
+              <button class="btn-gold" data-action="start">立即应战夺擂 →</button>
+            </div>
+          ` : ''}
+
+          <div class="hero-card">
+            <div class="hero-top">
+              <span class="pill pill-gold">🧭 离线单文件学习自测舱</span>
+              <h1 class="hero-h1">${esc(PAYLOAD.arenaMeta?.title || '学习自测闯关舱')}</h1>
+              <p class="hero-p">${esc(PAYLOAD.arenaMeta?.subtitle || '')}</p>
+              <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#A7F3D0;">
+                <span>📚 溯源材料：${esc(PAYLOAD.arenaMeta?.sourceSummary || '')}</span>
+                <span>·</span>
+                <span>🎯 共 ${PAYLOAD.questions.length} 关递进试炼（纯点选 · 支持键盘 1~4 键）</span>
+                <span>·</span>
+                <span>🏅 内置六阶矢量纹章 & 6 枚即时勋章</span>
+              </div>
+            </div>
+
+            <div class="hero-body">
+              <div class="input-row">
+                <div>
+                  <label class="field-label">挑战者昵称（用于本地战报与本卷守擂榜记录）</label>
+                  <input id="inp-name" class="input" value="${esc(state.userName)}" maxlength="18" placeholder="输入你的昵称" />
+                </div>
+                <div>
+                  <label class="field-label">业务角色 / 备注标签</label>
+                  <input id="inp-tag" class="input" value="${esc(state.userTag)}" maxlength="20" placeholder="如：项目负责人 / 实操复盘" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">⚡ 选择本局《同卷应战模式》（考题 100% 相同保证同卷公平，容错越低倍率越高）</label>
+                <div class="contract-grid">
+                  ${Object.values(CONTRACTS).map(c => `
+                    <button type="button" class="contract-card ${c.id === 'hardcore' ? 'hardcore' : ''} ${state.contractId === c.id ? 'active' : ''}" data-action="select-contract" data-val="${c.id}">
+                      <div class="contract-head">
+                        <span class="contract-name">${c.name}</span>
+                        <span class="contract-mult">${c.multText}</span>
+                      </div>
+                      <div class="contract-desc">${c.desc}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px;">
+                <button class="btn-outline" data-action="switch-tab" data-val="leaderboard">🏆 查看本卷同卷守擂榜</button>
+                <button class="btn-primary" style="min-width:240px;" data-action="start">
+                  ⚔️ 开始 ${PAYLOAD.questions.length} 关实战试炼
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="diag-grid">
+            <div class="card" style="padding:20px;">
+              <div style="font-size:14px;font-weight:900;color:var(--pine);margin-bottom:8px;">✨ 核心推演机制说明</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7;">
+                1. <strong>三档同卷挑战模式</strong>：支持护航摸底或 1.20x 高倍硬核破擂；<br/>
+                2. <strong>踩坑原型标签 + 第一性原理锐评</strong>：每题揭晓错因死穴与因果拆解；<br/>
+                3. <strong>六阶矢量盾徽 + 6 枚即时勋章</strong>：通关自动绘制本地高清 PNG 战报图。
+              </p>
+            </div>
+            <div class="card" style="padding:20px;">
+              <div style="font-size:14px;font-weight:900;color:var(--gold-deep);margin-bottom:8px;">🔒 离线闯关与参考原文边界说明</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7;">
+                本页面内联全部样式、交互逻辑与矢量纹章，<strong>闯关作答、判分、本地守擂榜与高清战报生成全程 100% 本地离线运行（零后台网络请求）</strong>；若题目附有经校验的公网 <code>https://</code> 参考原文链接（如可信公网文档链接），仅在您主动点击「参考原文」链接时才由浏览器在新标签页打开外部网页。
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPlayingView() {
+        const contract = CONTRACTS[state.contractId] || CONTRACTS.standard;
+        const q = PAYLOAD.questions[state.stageIdx];
+        const total = PAYLOAD.questions.length;
+        const rawBase = q.basePoints || (100 + (q.difficulty - 1) * 30);
+        const scaledBase = Math.round(rawBase * contract.mult);
+        const typeLabel = q.type === 'true_false' ? '是非快判 · 2选1' : q.type === 'ab_choice' ? '路线抉择 · A/B对决' : '实战拆解 · 4选1';
+        const mascotQuote = state.answered
+          ? (state.answered.outcome === 'correct'
+              ? `判断精准！命中高杠杆核心动作，+${state.answered.pointsEarned} 分！`
+              : state.answered.outcome === 'partial'
+                ? `命中稳健次优解！虽非最高赔率动作，但保住了本金心态不扣血！`
+                : `在推演沙盘踩坑是最便宜的学费！结合下方拆解看清盲区，时间和精力下场不再重蹈覆辙。`)
+          : (q.difficulty >= 4
+              ? '前方进入高阶深水区！四个选项看似都有理，请按第一性原理找准最高杠杆解！'
+              : '支持键盘数字键 1~4 极速点选，直觉判断往往最能反映真实业务体感。');
+
+        return `
+          <div class="card" style="padding:16px 20px;margin-bottom:14px;">
+            <div class="hud-top">
+              <div class="hud-badges">
+                <span class="badge-pine">第 ${state.stageIdx + 1} / ${total} 关 · ${esc(q.phaseName || '实战推演')}</span>
+                <span class="badge-gold">难度 Lv.${Number(q.difficulty || 1)} · 本档基础 ${scaledBase} 分</span>
+                <span class="${state.contractId === 'hardcore' ? 'badge-hardcore' : 'brand-badge'}">${contract.shortBadge}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="hearts" title="心态本金值：归零则提前结算">
+                  ${Array.from({ length: state.maxHearts }).map((_, i) => `<span>${i < state.hearts ? '❤️' : '🖤'}</span>`).join('')}
+                </div>
+                ${state.combo >= 2 ? `<span class="brand-badge">🔥 ${state.combo} 连击</span>` : ''}
+                <div>
+                  <span style="font-size:12px;color:var(--muted);">战力分 </span>
+                  <strong style="font-size:19px;color:var(--pine);">${state.score.toLocaleString()}</strong>
+                </div>
+              </div>
+            </div>
+            <div class="stage-track" style="grid-template-columns:repeat(${total}, minmax(0, 1fr));">
+              ${Array.from({ length: total }).map((_, i) => `
+                <div class="stage-dot ${i < state.stageIdx ? 'done' : i === state.stageIdx ? 'active' : ''}"></div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="mascot-bar">
+            <div style="font-size:13.5px;">
+              <strong style="color:var(--pine);">🧭 领航提示：</strong>${esc(mascotQuote)}
+            </div>
+            ${!state.answered ? `<div id="live-timer" class="timer-box ${state.timeLeft <= 8 ? 'urgent' : ''}">${state.timeLeft}s</div>` : ''}
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="brand-badge">${typeLabel}</span>
+                ${(q.tags || []).map(t => `<span style="font-size:12px;color:var(--muted);">#${esc(t)}</span>`).join('')}
+              </div>
+              <span style="font-size:12px;color:var(--muted);">挑战者：${esc(state.userName)}</span>
+            </div>
+
+            <h3 class="stem">${esc(q.stem)}</h3>
+
+            ${state.hintShown ? `
+              <div class="hint-box">
+                <strong>🧭 底层逻辑锦囊：</strong>${esc(q.hint)}
+              </div>
+            ` : ''}
+
+            <div class="opt-list">
+              ${q.options.map((opt, idx) => {
+                const isElim = state.eliminatedIds.includes(opt.id);
+                if (isElim && !state.answered) {
+                  return `<button class="opt-btn dim" disabled><div class="opt-left"><span class="opt-idx">${idx + 1}</span><span style="text-decoration:line-through;">${esc(opt.text)}（已被锦囊排除干扰项）</span></div></button>`;
+                }
+                let cls = 'opt-btn';
+                let pill = '';
+                if (state.answered) {
+                  const r = Number(opt.scoreRatio || 0);
+                  const chosen = state.answered.chosenId === opt.id;
+                  if (r === 1) {
+                    cls += ' best';
+                    pill = `<span class="pitfall-pill pitfall-best">${esc(opt.pitfallTag || '最优杠杆解')}</span>`;
+                  } else if (r > 0 && chosen) {
+                    cls += ' partial';
+                    pill = `<span class="pitfall-pill pitfall-partial">${esc(opt.pitfallTag || '稳健次优解')}</span>`;
+                  } else if (chosen) {
+                    cls += ' wrong';
+                    pill = `<span class="pitfall-pill pitfall-wrong">${esc(opt.pitfallTag || '典型踩坑项')}</span>`;
+                  } else {
+                    cls += ' dim';
+                    if (opt.pitfallTag) pill = `<span class="pitfall-pill pitfall-wrong">${esc(opt.pitfallTag)}</span>`;
+                  }
+                }
+                return `
+                  <button class="${cls}" ${state.answered ? 'disabled' : ''} data-action="answer" data-opt="${esc(opt.id)}">
+                    <div class="opt-left">
+                      <span class="opt-idx">${idx + 1}</span>
+                      <span style="font-size:15px;font-weight:600;">${esc(opt.text)}</span>
+                    </div>
+                    ${pill}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${!state.answered ? `
+              <div class="lifelines">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${q.type === 'single_choice' ? `
+                    <button class="btn-outline" ${state.lifelines.cutFakeWind <= 0 ? 'disabled' : ''} data-action="lifeline" data-kind="cutFakeWind">
+                      ✂️ 排除干扰项 (${state.lifelines.cutFakeWind})
+                    </button>
+                  ` : ''}
+                  <button class="btn-outline" style="border-color:rgba(217,155,38,0.45);color:var(--gold-deep);" ${state.lifelines.yirenHint <= 0 ? 'disabled' : ''} data-action="lifeline" data-kind="yirenHint">
+                    🧭 逻辑锦囊 (${state.lifelines.yirenHint})
+                  </button>
+                  <button class="btn-outline" ${state.lifelines.extraTime <= 0 ? 'disabled' : ''} data-action="lifeline" data-kind="extraTime">
+                    ⏳ 思考加时 +30s (${state.lifelines.extraTime})
+                  </button>
+                </div>
+                <button style="font-size:12px;color:var(--muted);" data-action="back-lobby">放弃并返回</button>
+              </div>
+            ` : `
+              <div class="reveal-box">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:15.5px;color:${state.answered.outcome === 'correct' ? '#059669' : state.answered.outcome === 'partial' ? '#D97706' : '#E11D48'};">
+                    ${state.answered.outcome === 'correct'
+                      ? `✅ 判断精准！+${state.answered.pointsEarned} 分`
+                      : state.answered.outcome === 'partial'
+                        ? `⚠️ 命中稳健次优解（不扣心态值）+${state.answered.pointsEarned} 分`
+                        : `❌ ${state.answered.chosenId === '__TIMEOUT__' ? '思考超时' : '误入典型深坑'}！心态值 -1（已收入本局错题本）`}
+                  </strong>
+                  <span id="source-anchor-slot"></span>
+                </div>
+
+                <p style="font-size:14px;line-height:1.65;">
+                  <strong>实战因果拆解：</strong>${esc(q.explanation)}
+                </p>
+
+                <div class="yiren-box">
+                  <div style="font-size:12px;font-weight:900;color:var(--gold-deep);margin-bottom:4px;">✨ 第一性原理视角锐评</div>
+                  <div style="font-size:14px;font-weight:600;">“${esc(q.yirenComment)}”</div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button class="btn-primary" data-action="next">
+                    ${state.hearts <= 0 || state.stageIdx >= total - 1 ? '查看战报与学习行动清单 →' : `进入第 ${state.stageIdx + 2} 关 (按 Enter) →`}
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderSummaryView() {
+        const alignment = Math.round((state.alignSum / Math.max(1, state.answeredCount)) * 100);
+        const cleared = state.passedCount;
+        const rank = getRankInfo(state.score, maxTheoreticalScore());
+        const diag = PAYLOAD.diagnosis || {};
+        const def = PAYLOAD.defender;
+        const beatDefender = def && state.score > def.score;
+        const badges = state.runBadges.length > 0 ? state.runBadges : evaluateRunBadges(alignment, cleared);
+        const unlockedCnt = badges.filter(b => b.unlocked).length;
+
+        return `
+          <div class="hero-card">
+            <div class="hero-top" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                ${renderRankEmblemSvg(rank.code, 58)}
+                <div>
+                  <span class="pill pill-gold">
+                    ${state.hearts > 0 ? '🏆 全关通关 · 试炼完成' : '💔 心态本金归零 · 提前结算'}
+                  </span>
+                  <h2 style="font-size:25px;font-weight:900;margin-top:6px;">
+                    ${esc(state.userName)} · ${rank.code} ${rank.title}
+                  </h2>
+                  <p style="font-size:13px;color:#CBECE0;margin-top:3px;">
+                    ${def
+                      ? (beatDefender
+                          ? `🎉 破擂成功！你以 ${state.score} 分超越原守擂发起人「${esc(def.name)}（${Number(def.score || 0)}分）」！`
+                          : `⚔️ 距离守擂发起人「${esc(def.name)}（${Number(def.score || 0)}分）」差 ${Number(def.score || 0) - state.score} 分，复盘错题后可再战！`)
+                      : `战绩已保存在本地同卷守擂排行榜，可导出单文件挑战卷供同伴同卷演练。`}
+                  </p>
+                </div>
+              </div>
+              <button class="btn-gold" data-action="export-defender">
+                👑 设为本卷守擂主 · 导出同卷挑战文件 (.html)
+              </button>
+            </div>
+
+            <div style="padding:24px;">
+              <div class="kpi-grid">
+                <div class="kpi-item">
+                  <div style="font-size:12px;color:var(--muted);">本卷战力分</div>
+                  <div class="kpi-val" style="color:var(--pine);">${state.score.toLocaleString()}</div>
+                </div>
+                <div class="kpi-item" style="background:var(--gold-soft);border-color:rgba(217,155,38,0.4);">
+                  <div style="font-size:12px;color:var(--gold-deep);">第一性原理同频度</div>
+                  <div class="kpi-val" style="color:var(--gold-deep);">${alignment}%</div>
+                </div>
+                <div class="kpi-item">
+                  <div style="font-size:12px;color:var(--muted);">闯关进度</div>
+                  <div class="kpi-val">${cleared} <span style="font-size:13px;font-weight:500;color:var(--muted);">/ ${PAYLOAD.questions.length}关</span></div>
+                </div>
+                <div class="kpi-item">
+                  <div style="font-size:12px;color:var(--muted);">本卷点亮勋章</div>
+                  <div class="kpi-val" style="color:#D99B26;">${unlockedCnt} <span style="font-size:13px;font-weight:500;color:var(--muted);">/ 6枚</span></div>
+                </div>
+              </div>
+
+              <!-- 单卷 6 枚实战勋章架 -->
+              <div style="margin:18px 0;">
+                <h3 style="font-size:15.5px;font-weight:900;">🏅 本卷实战成就勋章（已点亮勋章自动绘制进战报图）</h3>
+                <div class="badge-wall-grid">
+                  ${badges.map(b => `
+                    <div class="badge-item ${b.unlocked ? 'unlocked' : 'locked'}">
+                      <span style="font-size:22px;">${b.unlocked ? '🏅' : '🔒'}</span>
+                      <div>
+                        <div style="font-size:13px;font-weight:900;">
+                          ${esc(b.name)}
+                          <span style="font-size:10.5px;padding:1px 6px;border-radius:6px;background:var(--gold-soft);color:var(--gold-deep);margin-left:4px;">${esc(b.rarity)}</span>
+                        </div>
+                        <div style="font-size:11.5px;color:var(--muted);">${esc(b.desc)}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 2x 高清战报海报区 -->
+              <div class="poster-split">
+                <div style="text-align:center;">
+                  ${state.posterUrl && state.posterUrl.startsWith('data:image/png;base64,')
+                    ? `<img src="${esc(state.posterUrl)}" alt="高清战报" style="max-width:235px;width:100%;border-radius:16px;border:2px solid var(--gold);box-shadow:var(--shadow);" />`
+                    : `<div style="padding:40px;color:var(--muted);font-size:13px;">正在绘制本地高清战报海报...</div>`}
+                </div>
+                <div style="display:grid;gap:12px;">
+                  <div style="font-size:15px;font-weight:900;color:var(--pine);">
+                    🖼️ 本地 2x 高清战报海报与同卷挑战导出
+                  </div>
+                  <p style="font-size:13px;color:var(--muted);line-height:1.65;">
+                    海报完全在本地浏览器 Canvas 生成，包含您的<strong>矢量段位盾徽、本局点亮勋章与最小闭环行动清单</strong>。支持直接保存 PNG 图片或复制到剪贴板。
+                  </p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button class="btn-primary" style="padding:10px 16px;font-size:13px;" data-action="download-poster">
+                      ⬇️ 保存高清战报图 (.png)
+                    </button>
+                    <button class="btn-gold" style="padding:10px 16px;font-size:13px;" data-action="copy-poster">
+                      📋 复制战报图片到剪贴板
+                    </button>
+                    <button class="btn-outline" data-action="switch-tab" data-val="leaderboard">
+                      🏆 查看本卷守擂榜
+                    </button>
+                    <button class="btn-outline" data-action="back-lobby">
+                      🔄 换模式再刷本卷
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 学习行动清单 -->
+              <div style="margin-top:22px;">
+                <h3 style="font-size:17px;font-weight:900;margin-bottom:10px;">
+                  📋 配套交付物：《学习行动清单》
+                </h3>
+                <div class="diag-grid">
+                  ${(diag.blindSpots || []).map(b => `
+                    <div class="diag-card">
+                      <div style="font-size:13.5px;font-weight:900;color:var(--rose);margin-bottom:4px;">⚠️ 死穴预警：${esc(b.title)}</div>
+                      <p style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">${esc(b.risk)}</p>
+                      <p style="font-size:12.5px;font-weight:700;color:var(--pine);">✅ 破局解法：${esc(b.fix)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="yiren-box" style="margin-top:14px;">
+                  <div style="font-size:13px;font-weight:900;color:var(--gold-deep);margin-bottom:6px;">🛑 强制量化学习红线 & 48h 最小闭环行动（MVP）</div>
+                  <ul style="padding-left:18px;font-size:13px;line-height:1.75;">
+                    ${(diag.stopLossRules || []).map(r => `<li>${esc(r)}</li>`).join('')}
+                  </ul>
+                  <div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,155,38,0.35);font-size:13.5px;font-weight:800;color:var(--pine);">
+                    🚀 下一步立刻干：${esc(diag.mvpNextStep || '')}
+                  </div>
+                </div>
+              </div>
+
+              ${state.wrongItems.length > 0 ? `
+                <div style="margin-top:22px;">
+                  <h3 style="font-size:16px;font-weight:900;margin-bottom:10px;color:var(--rose);">
+                    📕 本局踩坑错题复盘本（共 ${state.wrongItems.length} 题）
+                  </h3>
+                  <div style="display:grid;gap:10px;">
+                    ${state.wrongItems.map(w => `
+                      <div class="diag-card">
+                        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">${esc(w.stem)}</div>
+                        ${w.chosenText ? `<div style="font-size:12px;color:var(--rose);margin-bottom:3px;">❌ 踩坑选择：${esc(w.chosenText)}${w.bestText ? ` &nbsp;|&nbsp; <span style="color:var(--pine);font-weight:700;">✅ 最优杠杆解：${esc(w.bestText)}</span>` : ''}</div>` : ''}
+                        <div style="font-size:12.5px;color:var(--muted);">拆解：${esc(w.explanation)}</div>
+                        <div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;margin-top:4px;">老师点评：“${esc(w.yirenComment)}”</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        document.documentElement.classList.toggle('dark', state.dark);
+        const app = document.getElementById('app');
+        app.innerHTML = `
+          <header class="navbar">
+            <div class="nav-inner">
+              <div class="brand">
+                <div class="brand-logo">亦</div>
+                <div>
+                  <div class="brand-title">
+                    <span>学习闯关舱</span>
+                    <span class="brand-badge">离线学习自测舱</span>
+                  </div>
+                  <div class="brand-sub">${esc(PAYLOAD.arenaMeta?.title || '项目避坑与同卷守擂训练')}</div>
+                </div>
+              </div>
+
+              <div class="nav-tabs">
+                <button class="nav-tab ${state.tab === 'arena' ? 'active' : ''}" data-action="switch-tab" data-val="arena">
+                  ⚔️ 实战闯关舱
+                </button>
+                <button class="nav-tab ${state.tab === 'leaderboard' ? 'active' : ''}" data-action="switch-tab" data-val="leaderboard">
+                  🏆 本卷守擂榜
+                </button>
+              </div>
+
+              <div class="nav-right">
+                <button class="icon-btn" data-action="toggle-dark">${state.dark ? '☀️ 浅色' : '🌙 深色'}</button>
+              </div>
+            </div>
+          </header>
+
+          <main class="container">
+            ${state.tab === 'leaderboard'
+              ? renderLeaderboardView()
+              : state.phase === 'lobby'
+                ? renderLobbyView()
+                : state.phase === 'playing'
+                  ? renderPlayingView()
+                  : renderSummaryView()}
+          </main>
+
+          ${state.toastMsg ? `<div class="toast">${esc(state.toastMsg)}</div>` : ''}
+        `;
+        mountSafeSourceAnchor();
+      }
+
+      document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-action');
+        if (act === 'toggle-dark') {
+          state.dark = !state.dark;
+          localStorage.setItem(THEME_KEY, state.dark ? '1' : '0');
+          render();
+        } else if (act === 'select-contract') {
+          const cid = btn.getAttribute('data-val');
+          if (CONTRACTS[cid]) {
+            const nEl = document.getElementById('inp-name');
+            const tEl = document.getElementById('inp-tag');
+            if (nEl) state.userName = nEl.value;
+            if (tEl) state.userTag = tEl.value;
+            state.contractId = cid;
+            render();
+          }
+        } else if (act === 'switch-tab') {
+          state.tab = btn.getAttribute('data-val');
+          render();
+        } else if (act === 'start') {
+          const nEl = document.getElementById('inp-name');
+          const tEl = document.getElementById('inp-tag');
+          if (nEl && nEl.value.trim()) state.userName = nEl.value.trim();
+          if (tEl && tEl.value.trim()) state.userTag = tEl.value.trim();
+          startGame();
+        } else if (act === 'answer') {
+          submitAnswer(btn.getAttribute('data-opt'));
+        } else if (act === 'next') {
+          nextStage();
+        } else if (act === 'lifeline') {
+          useLifeline(btn.getAttribute('data-kind'));
+        } else if (act === 'back-lobby') {
+          clearInterval(timerId);
+          state.phase = 'lobby';
+          render();
+        } else if (act === 'export-defender') {
+          exportDefenderHtml();
+        } else if (act === 'download-poster') {
+          if (!state.posterUrl || !state.posterUrl.startsWith('data:image/png;base64,')) return;
+          const a = document.createElement('a');
+          a.href = state.posterUrl;
+          a.download = `${sanitizeDownloadSegment(PAYLOAD.arenaMeta?.title, '实战闯关')}_${sanitizeDownloadSegment(state.userName, '挑战者')}_${state.score}分战报.png`;
+          a.click();
+        } else if (act === 'copy-poster') {
+          if (!state.posterUrl || !state.posterUrl.startsWith('data:image/png;base64,')) return;
+          try {
+            const blob = dataUrlToBlob(state.posterUrl);
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast('✅ 已复制高清战报图片到剪贴板！');
+          } catch {
+            showToast('当前浏览器不支持剪贴板写图，已为您触发自动下载');
+            const a = document.createElement('a');
+            a.href = state.posterUrl;
+            a.download = `${sanitizeDownloadSegment(PAYLOAD.arenaMeta?.title, '实战闯关')}_${sanitizeDownloadSegment(state.userName, '挑战者')}_${state.score}分战报.png`;
+            a.click();
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
